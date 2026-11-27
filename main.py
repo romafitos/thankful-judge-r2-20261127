@@ -8,14 +8,24 @@ fetched: every run writes the same bytes.
 import os
 import sys
 
-# The text, one line per list item. Draft 0 - replaced after the duels.
-LINES = [
-    "My grandfather tuned pianos.",
+# The text is kept as sentences and joined with single spaces into one
+# paragraph. Draft 2: the letters story with the slow reading and the fridge,
+# which beat the strongest round-1 neighbour text in the blind duels.
+SENTENCES = [
+    "My mother writes to me in a language I lost at nine.",
+    "Every month I bring you her letter, and you read it slowly, all the way down,",
+    "and hand her back to me:",
+    "the price of tomatoes, the neighbour's dog, eat something warm.",
+    "Last week I wrote back to her myself.",
+    "You only had to fix two words.",
+    "She called that night, crying, to say my grammar was terrible.",
+    "The letter is on her fridge.",
+    "Thank you for the two words.",
 ]
 
 
 def build_text() -> str:
-    text = "\n".join(LINES)
+    text = " ".join(SENTENCES)
     count = len(text)  # Python str length = Unicode code points, as the gate counts
     if not 1 <= count <= 1000 or not text.strip():
         sys.exit(f"entry is {count} code points; the gate wants 1-1000, not blank")
